@@ -1,0 +1,62 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* write a small config.json so the script's JSON libname has something to read */
+4          filename mkcfg "%sysfunc(pathname(work))/config.json";
+5          data _null_;
+6            file mkcfg;
+7            put '{"tenant_id":"11111111-2222-3333-4444-555555555555","client_id":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee","redirect_uri":"https://localhost/redirect","resource":"https://graph.microsoft.com"}';
+8          run;
+NOTE: Writing to fileref mkcfg (/tmp/work/r_60805565a91441c0af4b531a76245170/work/bc0b441d-fa99-419a-9b2c-e8b35d37fcfe/config.json)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+9
+10         	/********************************************************/
+11         /*  Set the variables that will be needed through the code*/
+12         /*  We'll need these for authorization and also for runtime */
+13         /*  use of the service.*/
+14         /*  Reading these from a config.json file so that the values*/
+15         /*  are easy to adapt for different users or projects.*/
+16
+17         %let config_root=%sysfunc(pathname(work));
+18         %macro js_setup;
+19         %if %symexist(config_root) %then %do;
+20           filename config "&config_root./config.json";
+21           libname config json fileref=config;
+22           data _null_;
+23            set config.root;
+24            call symputx('tenant_id',tenant_id,'G');
+25            call symputx('client_id',client_id,'G');
+26            call symputx('redirect_uri',redirect_uri,'G');
+27            call symputx('resource',resource,'G');
+28           run;
+29         %end;
+30         %else %do;
+31           %put ERROR: You must define the CONFIG_ROOT macro variable.;
+32         %end;
+33         %mend js_setup;
+34         %js_setup;
+NOTE: Libref CONFIG was successfully assigned as follows:
+      Engine:        JSON
+      Physical Name: /tmp/work/r_60805565a91441c0af4b531a76245170/work/bc0b441d-fa99-419a-9b2c-e8b35d37fcfe/config.json
+
+NOTE: There were 1 observations read from the data set CONFIG.ROOT.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+35
+36         /*%include "/sas/scripts/OPTUMize/OPTUMize_Services/macros/onedrive_config.sas";*/
+37
+38         /* Run this line to build the authorization URL */
+39         %let authorize_url=https://login.microsoftonline.com/&tenant_id./oauth2/authorize?client_id=&client_id.%nrstr(&response_type)=code%nrstr(&redirect_uri)=&redirect_uri.%nrstr(&resource)=&resource.;
+40         options nosource;
+Paste this URL into your web browser:
+-- START -------
+https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/oauth2/authorize?client_id=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee&response_type=code&redirect_uri=https://localhost/redirect&resource=https://graph.microsoft.com
+---END ---------

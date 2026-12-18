@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T19:59:31.594655Z",
+  "_captured_run_id": "r_60805565a91441c0af4b531a76245170",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Libref CONFIG was successfully assigned as follows:",
+    "NOTE: There were 1 observations read from the data set CONFIG.ROOT.",
+    "Paste this URL into your web browser:"
+  ],
+  "log_does_not_contain": [
+    "ERROR: Libref", "ERROR: File",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

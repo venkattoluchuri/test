@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_onedrive_auth_url",
+  "source_file": "1_GetURLforAccessToken.sas",
+  "source_blob_sha": "f410c0508c145896613b340e49a6b2603a3b9574",
+  "source_commit": "9dd7a453146451e6e78c84ea8a1db013eaed187b",
+  "notes": "Builds the OneDrive authorization URL from config.json via the JSON libname; autoexec writes a placeholder config.json into WORK and the only script edit points config_root at WORK."
+}
